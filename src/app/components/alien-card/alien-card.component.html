@@ -6,9 +6,15 @@
   tabindex="0"
   (keydown.enter)="navigateToAlien()"
 >
-  <div class="card-image-wrapper">
+  <img
+    [src]="'assets/' + alien.images[1]"
+    [alt]=""
+    class="card-bg-image"
+    loading="lazy"
+  />
+  <div class="card-profile">
     <img
-      [src]="'assets/' + alien.images[1]"
+      [src]="'assets/' + alien.images[0]"
       [alt]="alien.name"
       class="alien-sprite"
       loading="lazy"
