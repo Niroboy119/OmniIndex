@@ -1,0 +1,23 @@
+<div class="alien-list container py-4">
+  <div class="filters d-flex flex-column flex-md-row align-items-start align-items-md-center gap-3 mb-4">
+    <app-search-bar (searchChange)="onSearchChange($event)"></app-search-bar>
+    <app-categories
+      [activeCategory]="activeCategory"
+      (categoryChange)="onCategoryChange($event)"
+    ></app-categories>
+  </div>
+
+  @if (filteredAliens$ | async; as aliens) {
+    @if (aliens.length === 0) {
+      <div class="empty-state text-center py-5">
+        <p class="empty-text">No aliens found matching your search.</p>
+      </div>
+    } @else {
+      <div class="alien-grid">
+        @for (alien of aliens; track alien.id) {
+          <app-alien-card [alien]="alien"></app-alien-card>
+        }
+      </div>
+    }
+  }
+</div>

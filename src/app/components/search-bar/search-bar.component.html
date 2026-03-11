@@ -1,0 +1,16 @@
+<div class="search-bar">
+  <div class="search-input-wrapper">
+    <img src="assets/images/icons/sorticon.svg" alt="Search" class="search-icon" />
+    <input
+      type="text"
+      class="search-input"
+      placeholder="Search aliens..."
+      [(ngModel)]="searchQuery"
+      (input)="onSearchInput()"
+      autocomplete="off"
+    />
+    @if (searchQuery) {
+      <button class="clear-btn" (click)="clearSearch()" aria-label="Clear search">✕</button>
+    }
+  </div>
+</div>

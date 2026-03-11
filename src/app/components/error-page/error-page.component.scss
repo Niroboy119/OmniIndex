@@ -1,0 +1,37 @@
+.error-page {
+  min-height: calc(100vh - 73px);
+  padding: 2rem;
+}
+
+.error-icon {
+  width: 120px;
+  height: 120px;
+  opacity: 0.5;
+}
+
+.error-title {
+  font-size: 6rem;
+  font-weight: 900;
+  color: #F9FAFB;
+  margin: 0;
+}
+
+.error-message {
+  font-size: 1.25rem;
+  color: #9CA3AF;
+  margin-bottom: 2rem;
+}
+
+.btn-home {
+  background-color: #10b981;
+  color: #F9FAFB;
+  padding: 0.75rem 2rem;
+  border-radius: 8px;
+  font-weight: 700;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: #059669;
+    color: #F9FAFB;
+  }
+}

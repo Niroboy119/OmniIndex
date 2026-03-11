@@ -1,0 +1,18 @@
+<div
+  class="alien-card"
+  [style.--alien-color]="cardColor"
+  (click)="navigateToAlien()"
+  role="button"
+  tabindex="0"
+  (keydown.enter)="navigateToAlien()"
+>
+  <div class="card-image-wrapper">
+    <img
+      [src]="'assets/' + alien.images[1]"
+      [alt]="alien.name"
+      class="alien-sprite"
+      loading="lazy"
+    />
+  </div>
+  <div class="card-name">{{ alien.name }}</div>
+</div>

@@ -1,0 +1,34 @@
+// Custom SCSS variables — imported before Bootstrap to override defaults
+
+// Alien color map — maps color keys from aliens.json to hex values
+$alien-colors: (
+  "amber":   #f59e0b,
+  "cyan":    #06b6d4,
+  "red":     #ef4444,
+  "green":   #22c55e,
+  "emerald": #10b981,
+  "orange":  #f97316,
+  "blue":    #3b82f6,
+  "pink":    #ec4899,
+  "purple":  #a855f7,
+  "indigo":  #6366f1,
+  "lime":    #84cc16,
+  "yellow":  #eab308,
+  "slate":   #64748b,
+  "stone":   #78716c,
+);
+
+// App colors
+$bg-dark: #1F2937;
+$bg-card: #374151;
+$bg-input: #4B5563;
+$text-primary: #F9FAFB;
+$text-secondary: #D1D5DB;
+$text-muted: #9CA3AF;
+
+// Font
+$font-family-base: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+// Spacing
+$card-border-radius: 12px;
+$section-spacing: 2rem;

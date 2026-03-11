@@ -1,0 +1,56 @@
+.alien-card {
+  background: linear-gradient(145deg, var(--alien-color), color-mix(in srgb, var(--alien-color) 60%, #000));
+  border-radius: 12px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem 0.5rem 0.75rem;
+  text-align: center;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #F9FAFB;
+    outline-offset: 2px;
+  }
+}
+
+.card-image-wrapper {
+  width: 100%;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.alien-sprite {
+  max-width: 85%;
+  max-height: 85%;
+  object-fit: contain;
+  mix-blend-mode: luminosity;
+  transition: mix-blend-mode 0.2s ease;
+
+  .alien-card:hover & {
+    mix-blend-mode: normal;
+  }
+}
+
+.card-name {
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: #F9FAFB;
+  margin-top: 0.25rem;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  padding: 0 0.25rem;
+}

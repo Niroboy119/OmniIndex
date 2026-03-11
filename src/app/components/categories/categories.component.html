@@ -1,0 +1,12 @@
+<div class="categories d-flex gap-2 flex-wrap">
+  @for (cat of categories; track cat.key) {
+    <button
+      class="category-btn"
+      [class.active]="activeCategory === cat.key"
+      (click)="selectCategory(cat.key)"
+    >
+      <img [src]="cat.icon" [alt]="cat.label" class="category-icon" />
+      <span>{{ cat.label }}</span>
+    </button>
+  }
+</div>

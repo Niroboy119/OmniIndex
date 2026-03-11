@@ -1,0 +1,77 @@
+.alien-info {
+  min-height: calc(100vh - 73px);
+}
+
+.back-link {
+  color: #9CA3AF;
+  font-weight: 700;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: #F9FAFB;
+  }
+}
+
+.alien-image-card {
+  background: linear-gradient(145deg, var(--alien-color), color-mix(in srgb, var(--alien-color) 60%, #000));
+  border-radius: 16px;
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+}
+
+.alien-full-sprite {
+  max-width: 90%;
+  max-height: 90%;
+  object-fit: contain;
+}
+
+.alien-name {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: #F9FAFB;
+  margin: 0;
+}
+
+.series-badge {
+  display: inline-block;
+  background-color: var(--alien-color);
+  color: #F9FAFB;
+  padding: 0.25rem 0.75rem;
+  border-radius: 6px;
+  font-weight: 800;
+  font-size: 0.8rem;
+  margin-top: 0.5rem;
+}
+
+.planet-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tag {
+  padding: 0.35rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.ability-tag {
+  background-color: rgba(16, 185, 129, 0.2);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.weakness-tag {
+  background-color: rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}

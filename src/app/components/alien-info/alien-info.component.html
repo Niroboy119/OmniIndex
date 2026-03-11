@@ -1,0 +1,63 @@
+@if (alien) {
+  <div class="alien-info" [style.--alien-color]="alienColor">
+    <div class="container py-4">
+      <a routerLink="/" class="back-link mb-4 d-inline-block">← Back</a>
+
+      <div class="row g-4">
+        <!-- Left: Image -->
+        <div class="col-12 col-md-5 col-lg-4">
+          <div class="alien-image-card">
+            <img
+              [src]="'assets/' + alien.images[0]"
+              [alt]="alien.name"
+              class="alien-full-sprite"
+            />
+          </div>
+        </div>
+
+        <!-- Right: Details -->
+        <div class="col-12 col-md-7 col-lg-8">
+          <h1 class="alien-name">{{ alien.name }}</h1>
+          <span class="series-badge">{{ alien.series }}</span>
+
+          <div class="mt-4">
+            <app-info-item label="Species">
+              {{ alien.species }}
+            </app-info-item>
+
+            <app-info-item label="Home Planet">
+              <div class="d-flex align-items-center gap-2">
+                <img src="assets/images/icons/planeticon.gif" alt="Planet" class="planet-icon" />
+                {{ alien.homePlanet }}
+              </div>
+            </app-info-item>
+
+            <app-info-item label="Body">
+              {{ alien.body }}
+            </app-info-item>
+
+            <app-info-item label="Description">
+              {{ alien.description }}
+            </app-info-item>
+
+            <app-info-item label="Abilities">
+              <div class="tag-list">
+                @for (ability of alien.abilities; track ability) {
+                  <span class="tag ability-tag">{{ ability }}</span>
+                }
+              </div>
+            </app-info-item>
+
+            <app-info-item label="Weaknesses">
+              <div class="tag-list">
+                @for (weakness of alien.weaknesses; track weakness) {
+                  <span class="tag weakness-tag">{{ weakness }}</span>
+                }
+              </div>
+            </app-info-item>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+}

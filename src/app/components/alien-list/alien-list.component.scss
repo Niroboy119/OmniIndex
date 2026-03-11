@@ -1,0 +1,33 @@
+.alien-list {
+  min-height: calc(100vh - 73px);
+}
+
+.filters {
+  flex-wrap: wrap;
+}
+
+.alien-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 1rem;
+
+  @media (min-width: 576px) {
+    grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+  }
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+  }
+
+  @media (min-width: 992px) {
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  }
+}
+
+.empty-state {
+  .empty-text {
+    color: #9CA3AF;
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+}
