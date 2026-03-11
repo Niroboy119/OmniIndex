@@ -1,0 +1,71 @@
+<div class="omnitrix-page" [style.--alien-color]="selectedAlienColor">
+  <div class="container-fluid py-4">
+    <a routerLink="/" class="back-link mb-3 d-inline-block">← Back</a>
+
+    <!-- Series filter -->
+    <div class="mb-3">
+      <app-categories
+        [activeCategory]="activeCategory"
+        (categoryChange)="onCategoryChange($event)"
+      ></app-categories>
+    </div>
+
+    <div class="row g-4">
+      <!-- 3D Canvas -->
+      <div class="col-12 col-lg-7">
+        <div class="canvas-wrapper">
+          <canvas #omnitrixCanvas class="omnitrix-canvas"></canvas>
+          <p class="canvas-hint">Drag to rotate · Arrow keys to navigate</p>
+        </div>
+      </div>
+
+      <!-- Info Panel -->
+      <div class="col-12 col-lg-5">
+        @if (selectedAlien) {
+          <div class="info-panel">
+            <h1 class="alien-name">{{ selectedAlien.name }}</h1>
+            <span class="series-badge">{{ selectedAlien.series }}</span>
+
+            <div class="mt-3">
+              <app-info-item label="Species">
+                {{ selectedAlien.species }}
+              </app-info-item>
+
+              <app-info-item label="Home Planet">
+                {{ selectedAlien.homePlanet }}
+              </app-info-item>
+
+              <app-info-item label="Body">
+                {{ selectedAlien.body }}
+              </app-info-item>
+
+              <app-info-item label="Abilities">
+                <div class="tag-list">
+                  @for (ability of selectedAlien.abilities; track ability) {
+                    <span class="tag ability-tag">{{ ability }}</span>
+                  }
+                </div>
+              </app-info-item>
+
+              <app-info-item label="Weaknesses">
+                <div class="tag-list">
+                  @for (weakness of selectedAlien.weaknesses; track weakness) {
+                    <span class="tag weakness-tag">{{ weakness }}</span>
+                  }
+                </div>
+              </app-info-item>
+            </div>
+
+            <a [routerLink]="'/' + selectedAlien.name" class="view-details-btn mt-3">
+              View Full Details →
+            </a>
+          </div>
+        } @else {
+          <div class="info-panel empty-panel">
+            <p class="text-muted">Select a series to browse aliens</p>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>

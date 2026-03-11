@@ -1,0 +1,146 @@
+.omnitrix-page {
+  min-height: calc(100vh - 60px);
+  background-color: #111827;
+  color: #f9fafb;
+}
+
+.back-link {
+  color: #9ca3af;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s;
+
+  &:hover {
+    color: #10b981;
+  }
+}
+
+// ── Canvas ──────────────────────────────────────────────
+
+.canvas-wrapper {
+  position: relative;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, #1a2332 0%, #0f172a 100%);
+  border: 1px solid #1f2937;
+}
+
+.omnitrix-canvas {
+  display: block;
+  width: 100%;
+  height: 500px;
+  touch-action: none;
+  cursor: grab;
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+.canvas-hint {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #6b7280;
+  font-size: 0.75rem;
+  margin: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+// ── Info Panel ──────────────────────────────────────────
+
+.info-panel {
+  background-color: #1f2937;
+  border-radius: 12px;
+  padding: 1.5rem;
+  border: 1px solid #374151;
+  height: 100%;
+}
+
+.empty-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+}
+
+.alien-name {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--alien-color, #10b981);
+  margin-bottom: 0.25rem;
+}
+
+.series-badge {
+  display: inline-block;
+  background-color: var(--alien-color, #10b981);
+  color: #111827;
+  font-weight: 700;
+  font-size: 0.75rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+// ── Tags ────────────────────────────────────────────────
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tag {
+  font-size: 0.8rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.ability-tag {
+  background-color: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.weakness-tag {
+  background-color: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+// ── View Details Button ─────────────────────────────────
+
+.view-details-btn {
+  display: inline-block;
+  color: var(--alien-color, #10b981);
+  font-weight: 700;
+  text-decoration: none;
+  transition: opacity 0.2s;
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+// ── Responsive ──────────────────────────────────────────
+
+@media (max-width: 991.98px) {
+  .omnitrix-canvas {
+    height: 380px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .omnitrix-canvas {
+    height: 300px;
+  }
+
+  .alien-name {
+    font-size: 1.5rem;
+  }
+}
