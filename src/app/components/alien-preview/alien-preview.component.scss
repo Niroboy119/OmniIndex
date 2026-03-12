@@ -1,0 +1,121 @@
+.alien-preview {
+  background-color: #1f2937;
+  border: 1px solid #374151;
+  border-radius: 12px;
+  padding: 0.85rem;
+  width: 260px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  animation: fadeIn 0.15s ease-out 0.2s both;
+  position: relative;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.preview-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.65rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid #374151;
+}
+
+.preview-sprite {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--alien-color), color-mix(in srgb, var(--alien-color) 60%, #000));
+  padding: 4px;
+}
+
+.preview-title {
+  display: flex;
+  flex-direction: column;
+}
+
+.preview-name {
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: #f9fafb;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.preview-series {
+  font-weight: 700;
+  font-size: 0.65rem;
+  color: var(--alien-color);
+  letter-spacing: 0.05em;
+}
+
+.preview-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 0.6rem;
+}
+
+.preview-field {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.field-label {
+  font-weight: 700;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #9ca3af;
+}
+
+.field-value {
+  font-weight: 600;
+  font-size: 0.78rem;
+  color: #f9fafb;
+}
+
+.preview-abilities {
+  .field-label {
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+}
+
+.ability-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.ability-tag {
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  background-color: rgba(16, 185, 129, 0.15);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+.preview-arrow {
+  position: absolute;
+  bottom: -6px;
+  left: 24px;
+  width: 12px;
+  height: 12px;
+  background-color: #1f2937;
+  border-right: 1px solid #374151;
+  border-bottom: 1px solid #374151;
+  transform: rotate(45deg);
+}

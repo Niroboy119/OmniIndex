@@ -1,0 +1,37 @@
+<div class="alien-preview" [style.--alien-color]="color">
+  <div class="preview-header">
+    <img
+      [src]="'assets/' + alien.images[0]"
+      [alt]="alien.name"
+      class="preview-sprite"
+    />
+    <div class="preview-title">
+      <span class="preview-name">{{ alien.name }}</span>
+      <span class="preview-series">{{ alien.series }}</span>
+    </div>
+  </div>
+
+  <div class="preview-details">
+    <div class="preview-field">
+      <span class="field-label">Species</span>
+      <span class="field-value">{{ alien.species }}</span>
+    </div>
+    <div class="preview-field">
+      <span class="field-label">Home Planet</span>
+      <span class="field-value">{{ alien.homePlanet }}</span>
+    </div>
+  </div>
+
+  @if (alien.abilities.length > 0) {
+    <div class="preview-abilities">
+      <span class="field-label">Abilities</span>
+      <div class="ability-tags">
+        @for (ability of alien.abilities.slice(0, 3); track ability) {
+          <span class="ability-tag">{{ ability }}</span>
+        }
+      </div>
+    </div>
+  }
+
+  <div class="preview-arrow"></div>
+</div>

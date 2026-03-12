@@ -1,24 +1,39 @@
 <div
-  class="alien-card"
-  [style.--alien-color]="cardColor"
-  (click)="navigateToAlien()"
-  role="button"
-  tabindex="0"
-  (keydown.enter)="navigateToAlien()"
+  class="alien-card-wrapper"
+  (mouseenter)="onMouseEnter()"
+  (mouseleave)="onMouseLeave()"
 >
-  <img
-    [src]="'assets/' + alien.images[1]"
-    [alt]=""
-    class="card-bg-image"
-    loading="lazy"
-  />
-  <div class="card-profile">
+  <div
+    class="alien-card"
+    [class.is-hovered]="showPreview()"
+    [style.--alien-color]="cardColor"
+    (click)="navigateToAlien()"
+    role="button"
+    tabindex="0"
+    (keydown.enter)="navigateToAlien()"
+  >
     <img
-      [src]="'assets/' + alien.images[0]"
-      [alt]="alien.name"
-      class="alien-sprite"
+      [src]="'assets/' + alien.images[1]"
+      [alt]=""
+      class="card-bg-image"
       loading="lazy"
     />
+    <div class="card-profile">
+      <img
+        [src]="'assets/' + alien.images[0]"
+        [alt]="alien.name"
+        class="alien-sprite"
+        loading="lazy"
+      />
+    </div>
+    <div class="card-name">{{ alien.name }}</div>
   </div>
-  <div class="card-name">{{ alien.name }}</div>
+
+  @if (showPreview()) {
+    <app-alien-preview
+      [alien]="alien"
+      [color]="cardColor"
+      [class.preview-below]="previewBelow()"
+    ></app-alien-preview>
+  }
 </div>
