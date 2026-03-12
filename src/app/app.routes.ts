@@ -7,13 +7,6 @@ import { ErrorPageComponent } from './components/error-page/error-page.component
 export const routes: Routes = [
   { path: '', component: AlienListComponent },
   { path: 'info', component: InfoPageComponent },
-  {
-    path: 'omnitrix',
-    loadComponent: () =>
-      import('./components/omnitrix/omnitrix.component').then(
-        (m) => m.OmnitrixComponent
-      ),
-  },
   { path: ':name', component: AlienInfoComponent },
   { path: '**', component: ErrorPageComponent },
 ];
